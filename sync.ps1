@@ -26,6 +26,7 @@ try {
     $failed = @()
     foreach ($url in $urls) {
         $name = [IO.Path]::GetFileNameWithoutExtension($url)
+        if ($name -eq 'asc-devkit' -and $env:HARNESS_SKIP_DEVKIT) { $failed += $name; continue }
         if ($name -notmatch '^[a-z0-9-]+$') { throw 'Invalid repository' }
         $dir = Join-Path $cache $name
         $dest = "$owner/$name.git"
