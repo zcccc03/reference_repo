@@ -1,0 +1,30 @@
+[submodule "ops-transformer"]
+	path = ops-transformer
+	url = https://github.com/zcccc03/ops-transformer.git
+[submodule "ops-nn"]
+	path = ops-nn
+	url = https://github.com/zcccc03/ops-nn.git
+[submodule "ops-math"]
+	path = ops-math
+	url = https://github.com/zcccc03/ops-math.git
+[submodule "ops-cv"]
+	path = ops-cv
+	url = https://github.com/zcccc03/ops-cv.git
+[submodule "ascend-transformer-boost"]
+	path = ascend-transformer-boost
+	url = https://github.com/zcccc03/ascend-transformer-boost.git
+[submodule "catlass"]
+	path = catlass
+	url = https://github.com/zcccc03/catlass.git
+[submodule "sgl-kernel-npu"]
+	path = sgl-kernel-npu
+	url = https://github.com/zcccc03/sgl-kernel-npu.git
+[submodule "cann-samples"]
+	path = cann-samples
+	url = https://github.com/zcccc03/cann-samples.git
+[submodule "vllm-ascend"]
+	path = vllm-ascend
+	url = https://github.com/zcccc03/vllm-ascend.git
+[submodule "asc-devkit"]
+	path = asc-devkit
+	url = https://gitcode.com/cann/asc-devkit.git

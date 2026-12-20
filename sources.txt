@@ -1,0 +1,10 @@
+https://gitcode.com/cann/ops-transformer.git
+https://gitcode.com/cann/ops-nn.git
+https://gitcode.com/cann/ops-math.git
+https://gitcode.com/cann/ops-cv.git
+https://gitcode.com/cann/ascend-transformer-boost.git
+https://gitcode.com/cann/catlass.git
+https://github.com/sgl-project/sgl-kernel-npu.git
+https://github.com/vllm-project/vllm-ascend.git
+https://gitcode.com/cann/cann-samples.git
+https://gitcode.com/cann/asc-devkit.git
