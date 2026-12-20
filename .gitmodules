@@ -27,4 +27,4 @@
 	url = https://github.com/zcccc03/vllm-ascend.git
 [submodule "asc-devkit"]
 	path = asc-devkit
-	url = https://gitcode.com/cann/asc-devkit.git
+	url = https://github.com/zcccc03/asc-devkit.git
