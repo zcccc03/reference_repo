@@ -1,0 +1,39 @@
+name: Sync Harness mirrors
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      retry_probe:
+        description: Simulate a transient failure before syncing, then retry after 5 seconds
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: reference-mirror-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'zcccc03/reference_repo' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          submodules: false
+      - name: Sync default branches and pin verified commits
+        run: python3 -u .github/sync.py
+        env:
+          PROBE: ${{ inputs.retry_probe }}
+          MIRROR_OPS_TRANSFORMER: ${{ secrets.MIRROR_OPS_TRANSFORMER }}
+          MIRROR_OPS_NN: ${{ secrets.MIRROR_OPS_NN }}
+          MIRROR_OPS_MATH: ${{ secrets.MIRROR_OPS_MATH }}
+          MIRROR_OPS_CV: ${{ secrets.MIRROR_OPS_CV }}
+          MIRROR_ASCEND_TRANSFORMER_BOOST: ${{ secrets.MIRROR_ASCEND_TRANSFORMER_BOOST }}
+          MIRROR_CATLASS: ${{ secrets.MIRROR_CATLASS }}
+          MIRROR_SGL_KERNEL_NPU: ${{ secrets.MIRROR_SGL_KERNEL_NPU }}
+          MIRROR_VLLM_ASCEND: ${{ secrets.MIRROR_VLLM_ASCEND }}
+          MIRROR_CANN_SAMPLES: ${{ secrets.MIRROR_CANN_SAMPLES }}
+          MIRROR_ASC_DEVKIT: ${{ secrets.MIRROR_ASC_DEVKIT }}
